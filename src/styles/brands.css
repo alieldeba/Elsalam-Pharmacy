@@ -1,0 +1,5 @@
+@media (max-width: 280px) {
+  .xs\:grid-cols-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

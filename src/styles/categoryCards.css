@@ -1,0 +1,14 @@
+.category-card {
+  background-blend-mode: overlay;
+  background-size: cover;
+  transition: 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+.category-card:hover {
+  scale: 1.1;
+}
+h3 {
+  transition: 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+.category-card:hover h3 {
+  scale: 0.9;
+}
