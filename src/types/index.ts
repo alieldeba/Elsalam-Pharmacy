@@ -1,114 +1,55 @@
-export interface Product {
-  _id: string;
-  title: string;
-  slug: string;
-  description: string;
-  quantity: number;
-  sold: number;
-  price: number;
-  imageCover: string;
-  images: string[];
-  category: {
-    name: string;
-    slug: string;
-  };
-  subCategories: string[];
-  numberOfRatings: number;
-  averageRating: number;
-  colors: string[];
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface Category {
-  _id: string;
-  name: string;
-  slug: string;
-  image?: string;
-  icon?: React.ReactElement;
-  productCount: number;
-  createdAt?: string;
-  updatedAt?: string;
-}
-
-export interface Brand {
-  _id: string;
-  name: string;
-  slug: string;
-  image: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
 export interface User {
-  _id: string;
+  id: number;
   name: string;
-  slug: string;
-  email: string;
+  phone: string;
   password: string;
   image?: string;
   role: string;
-  wishlist: [];
-  active: boolean;
-  addresses: [];
+  address?: string;
+  cart: Cart;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface Review {
-  _id: string;
-  title: string;
-  rating: number;
-  user: {
-    _id: string;
-    name: string;
-    image?: string;
-  };
-  product: string;
+export interface Product {
+  id: number;
+  description: string;
+  stock: number;
+  sold: number;
+  price: number;
+  category: Category;
+  drug: Drug;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface Coupon {
-  _id: string;
+export interface Drug {
+  id: number;
   name: string;
-  expire: number;
-  discount: number;
-  createdAt: string;
-  updatedAt: string;
+  image: string;
 }
 
-export interface Address {
-  _id: string;
-  alias: string;
-  details: string;
-  phone: string;
-  postalCode: number;
+export interface Category {
+  id: number;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface Cart {
-  status: string;
-  numOfCartItems: number;
-  data: {
-    _id: string;
-    cartItems: {
-      title: string;
-      slug: string;
-      description: string;
-      price: number;
-      quantity: number;
-      sold: number;
-      imageCover: string;
-      images?: string[];
-      subCategories?: string[];
-      numberOfRatings: number;
-      colors?: string[];
-      product: string;
-      _id: string;
-    }[];
-    user: string;
-    totalCartPrice?: number;
-    createdAt: string;
-    updatedAt: string;
-  };
+  id: number;
+  cartItems: Product[];
+  user: User;
+  totalPrice: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Order {
+  id: number;
+  cartItems: Product[];
+  user: User;
+  totalPrice: number;
+  createdAt: string;
+  updatedAt: string;
 }

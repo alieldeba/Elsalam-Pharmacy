@@ -1,0 +1,100 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ROLES {
+  admin
+  seller
+  driver
+  user
+}
+
+enum STATUS {
+  pending
+  delivering
+  completed
+  canceled
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  phone     String   @unique
+  password  String
+  image     String?
+  address   String?
+  role      ROLES    @default(user)
+  cart      Cart?
+  order     Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  drug        Drug     @relation(fields: [drugId], references: [id])
+  drugId      Int
+  description String?
+  price       Float
+  discount    Float?   @default(0)
+  stock       Int      @default(0)
+  isAvailable Boolean  @default(true)
+  category    Category @relation(fields: [categoryId], references: [id])
+  categoryId  Int
+  cart        Cart?    @relation(fields: [cartId], references: [id])
+  cartId      Int?
+  order       Order?   @relation(fields: [orderId], references: [id])
+  orderId     Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Drug {
+  id         Int       @id @default(autoincrement())
+  name       String    @unique
+  image      String?
+  code       String    @unique
+  category   Category  @relation(fields: [categoryId], references: [id])
+  categoryId Int
+  products   Product[]
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  drugs     Drug[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+}
+
+model Cart {
+  id        Int       @id @default(autoincrement())
+  user      User      @relation(fields: [userId], references: [id])
+  userId    Int       @unique
+  items     Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Order {
+  id        Int       @id @default(autoincrement())
+  user      User      @relation(fields: [userId], references: [id])
+  userId    Int
+  items     Product[]
+  total     Float
+  status    STATUS    @default(pending)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}

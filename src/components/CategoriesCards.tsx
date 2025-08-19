@@ -10,6 +10,7 @@ import {
   Shapes,
   Shirt,
   ShoppingBag,
+  Tablets,
 } from "lucide-react";
 import CategoriesLoading from "./loadings/CategoriesLoading";
 
@@ -20,25 +21,35 @@ export default function CategoriesCards() {
   // });
 
   const categories = [
+    // {
+    //   name: "الالعاب",
+    //   slug: "الالعاب",
+    //   icon: <Gamepad2 size={20} strokeWidth={2} />,
+    // },
+    // {
+    //   name: "الملابس",
+    //   slug: "الملابس",
+    //   icon: <Shirt size={20} strokeWidth={2} />,
+    // },
+    // {
+    //   name: "الإلكترونيات",
+    //   slug: "الإلكترونيات",
+    //   icon: <MonitorSmartphone size={20} strokeWidth={2} />,
+    // },
+    // {
+    //   name: "الأحذية",
+    //   slug: "الأحذية",
+    //   icon: <Footprints size={20} strokeWidth={2} />,
+    // },
     {
-      name: "الالعاب",
-      slug: "الالعاب",
-      icon: <Gamepad2 size={20} strokeWidth={2} />,
+      name: "Capsules",
+      slug: "capsules",
+      icon: <Tablets size={20} strokeWidth={2} />,
     },
     {
-      name: "الملابس",
-      slug: "الملابس",
-      icon: <Shirt size={20} strokeWidth={2} />,
-    },
-    {
-      name: "الإلكترونيات",
-      slug: "الإلكترونيات",
-      icon: <MonitorSmartphone size={20} strokeWidth={2} />,
-    },
-    {
-      name: "الأحذية",
-      slug: "الأحذية",
-      icon: <Footprints size={20} strokeWidth={2} />,
+      name: "Tablets",
+      slug: "tablets",
+      icon: <Tablets size={20} strokeWidth={2} />,
     },
   ];
 

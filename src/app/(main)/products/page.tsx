@@ -9,20 +9,35 @@ const Pagination = dynamic(() => import("@/src/components/Pagination"));
 import { Button } from "@/src/components/ui/button";
 import { Product } from "@/src/types";
 import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 
 export default function Products() {
-  let urlParams: any = useSearchParams();
+  // let urlParams: any = useSearchParams();
 
-  const { isFetching, data, isFetched } = useQuery({
-    queryKey: ["products", urlParams.toString()],
-    queryFn: () => {
-      if (urlParams) {
-        return getProducts(urlParams.toString());
-      } else {
-        return getProducts();
-      }
-    },
-  });
+  // const { isFetching, data, isFetched } = useQuery({
+  //   queryKey: ["products", urlParams.toString()],
+  //   queryFn: async () => {
+  //     if (urlParams) {
+  //       // return getProducts(urlParams.toString());
+  //       return await prisma.product.findMany();
+  //     } else {
+  //       return getProducts();
+  //     }
+  //   },
+  // });
+
+  const [products, setProducts] = useState([]);
+  const [isFetching, setIsFetching] = useState(false);
+
+  useEffect(() => {
+    setIsFetching(true);
+    fetch("/api/products")
+      .then((res) => res.json())
+      .then((data) => setProducts(data));
+    setIsFetching(false);
+  }, []);
+
+  console.log(products);
 
   return (
     <>
@@ -43,7 +58,7 @@ export default function Products() {
             إشترى اى منتج دلوقتى من الموقع بسهولة منغير اى صعوبة
           </h2>
         </div>
-        {data?.data?.length > 0 && (
+        {products.length > 0 && (
           <div className="flex gap-3 w-[150px] mb-6">
             <Button>فلتر</Button>
             <Button>ترتيب</Button>
@@ -54,17 +69,17 @@ export default function Products() {
             <ProductsLoading items={8} />
           </div>
         )}
-        {data?.data?.length > 0 && (
+        {products.length > 0 && (
           <>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {data.data.map((product: Product) => (
-                <ProductCard product={product} key={product._id} />
+              {products.map((product: Product) => (
+                <ProductCard product={product} key={product.id} />
               ))}
             </div>
-            {data && <Pagination data={data} url="/products" />}
+            {/* {products && <Pagination data={data} url="/products" />} */}
           </>
         )}
-        {isFetched && data?.data?.length === 0 && (
+        {!isFetching && products.length === 0 && (
           <>
             <div className="py-8">
               <p className="font-bold text-center">

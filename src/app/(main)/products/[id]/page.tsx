@@ -1,36 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getProductBySlug, getReviewsOfProduct } from "@/src/api/products";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { getCookie } from "cookies-next";
 import dynamic from "next/dynamic";
-import Image from "next/image";
-import Link from "next/link";
 const BreadCrumps = dynamic(() => import("@/src/components/BreadCrumps"));
 const ProductPageLoading = dynamic(
   () => import("@/src/components/loadings/ProductPageLoading"),
 );
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/src/components/ui/avatar";
 import { Separator } from "@/src/components/ui/separator";
-import { Product, Review } from "@/src/types";
-import { toast } from "sonner";
 import { useCart } from "@/src/store/useCart";
-import { DotsVerticalIcon, StarFilledIcon } from "@radix-ui/react-icons";
-import { CornerDownLeft, Mic, Paperclip, StarIcon } from "lucide-react";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/src/components/ui/dropdown-menu";
+import { StarFilledIcon } from "@radix-ui/react-icons";
 import LoadingButton from "@/src/components/LoadingButton";
 import { useUser } from "@/src/store/useUser";
 import {
@@ -39,21 +22,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/src/components/ui/accordion";
-import {
-  differenceInDays,
-  differenceInWeeks,
-  differenceInYears,
-  formatDistanceToNow,
-} from "date-fns";
-import arLocale from "date-fns/locale/ar";
-import { Label } from "@/src/components/ui/label";
-import { Textarea } from "@/src/components/ui/textarea";
 import ImageZoom from "@/src/components/ImageZoom";
 import { arNumber, egp } from "@/src/lib/utils";
 
-export default function ProductPage({ params }: { params: { slug: string } }) {
-  const token = getCookie("token");
-
+export default function ProductPage({ params }: { params: { id: string } }) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const [review, setReview] = useState("");
@@ -65,122 +37,73 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const { user } = useUser();
 
   const product = useQuery({
-    queryKey: ["product", params.slug],
-    queryFn: () => getProductBySlug(params.slug),
-    staleTime: Infinity,
-  });
-
-  const reviews = useQuery({
-    queryKey: ["reviews", product?.data?._id],
-    queryFn: () => {
-      if (product?.data?._id) {
-        return getReviewsOfProduct(product.data._id);
-      }
+    queryKey: ["product", params.id],
+    queryFn: async () => {
+      return await axios
+        .get("http://localhost:3000/api/products/7")
+        .then((res) => res.data);
     },
     staleTime: Infinity,
   });
 
-  const { mutate: addItemToCart } = useMutation(async () => {
-    setIsLoading(true);
-    try {
-      const res = await axios.post(
-        `${process.env.API_URL}/cart`,
-        {
-          productId: product.data._id,
-          quantity,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${getCookie("token")}`,
-          },
-        },
-      );
-      if (quantity > 1) {
-        toast.success("تم إضافة المنتجات الى سلة التسوق");
-      } else {
-        toast.success("تم إضافة المنتج الى سلة التسوق");
-      }
-      return updateCart(res.data.data);
-    } catch (err) {
-      if (quantity > 1) {
-        toast.error("عذرا حدث خطأ أثناء إضافة المنتجات الى سلة التسوق");
-      } else {
-        toast.error("عذرا حدث خطأ أثناء إضافة المنتج الى سلة التسوق");
-      }
-      return console.log(err);
-    } finally {
-      setIsLoading(false);
-    }
-  });
+  // const { mutate: addItemToCart } = useMutation(async () => {
+  //   setIsLoading(true);
+  //   try {
+  //     const res = await axios.post(
+  //       `${process.env.API_URL}/cart`,
+  //       {
+  //         productId: product.data._id,
+  //         quantity,
+  //       },
+  //       {
+  //         headers: {
+  //           Authorization: `Bearer ${getCookie("token")}`,
+  //         },
+  //       },
+  //     );
+  //     if (quantity > 1) {
+  //       toast.success("تم إضافة المنتجات الى سلة التسوق");
+  //     } else {
+  //       toast.success("تم إضافة المنتج الى سلة التسوق");
+  //     }
+  //     return updateCart(res.data.data);
+  //   } catch (err) {
+  //     if (quantity > 1) {
+  //       toast.error("عذرا حدث خطأ أثناء إضافة المنتجات الى سلة التسوق");
+  //     } else {
+  //       toast.error("عذرا حدث خطأ أثناء إضافة المنتج الى سلة التسوق");
+  //     }
+  //     return console.log(err);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // });
 
-  function addReview() {
-    axios
-      .post(
-        `${process.env.API_URL}/products/${product.data._id}/reviews`,
-        {
-          title: review,
-          rating: rating,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
-      )
-      .then(() => {
-        toast.success("تم إضافة تعليقك بنجاح");
-        setReview("");
-        setRating(1);
-        reviews.refetch();
-      })
-      .catch((err) => {
-        console.log(err);
-        toast.error("عذرا لم يتم إضافة تعليقك");
-      });
-  }
+  // useEffect(() => {
+  //   cart?.cartItems?.map((item: Product) => {
+  //     item?.slug === product?.data?.slug ? setQuantity(item.quantity) : "";
+  //   });
+  // }, [cart, product.data]);
 
-  function deleteReview(reviewId: string) {
-    axios
-      .delete(`${process.env.API_URL}/reviews/${reviewId}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      })
-      .then(() => {
-        toast.success("تم حذف التعليق بنجاح");
-        reviews.refetch();
-      })
-      .catch((err) => {
-        console.log(err);
-        toast.error("عذرا لم يتم حذف التعليق");
-      });
-  }
+  // const formatTimeDifference = (date: Date) => {
+  //   const daysAgo = differenceInDays(new Date(), new Date(date));
+  //   const weeksAgo = differenceInWeeks(new Date(), new Date(date));
+  //   const yearsAgo = differenceInYears(new Date(), new Date(date));
 
-  useEffect(() => {
-    cart?.cartItems?.map((item: Product) => {
-      item?.slug === product?.data?.slug ? setQuantity(item.quantity) : "";
-    });
-  }, [cart, product.data]);
-
-  const formatTimeDifference = (date: Date) => {
-    const daysAgo = differenceInDays(new Date(), new Date(date));
-    const weeksAgo = differenceInWeeks(new Date(), new Date(date));
-    const yearsAgo = differenceInYears(new Date(), new Date(date));
-
-    if (yearsAgo >= 1) {
-      return `منذ ${yearsAgo} عام`;
-    } else if (weeksAgo >= 1) {
-      return `منذ ${weeksAgo} اسبوع`;
-    } else if (daysAgo >= 1) {
-      return `منذ ${daysAgo} يوم`;
-    } else {
-      // If less than a day, use formatDistanceToNow for more detailed time format
-      return formatDistanceToNow(new Date(date), {
-        addSuffix: true,
-        locale: arLocale,
-      });
-    }
-  };
+  //   if (yearsAgo >= 1) {
+  //     return `منذ ${yearsAgo} عام`;
+  //   } else if (weeksAgo >= 1) {
+  //     return `منذ ${weeksAgo} اسبوع`;
+  //   } else if (daysAgo >= 1) {
+  //     return `منذ ${daysAgo} يوم`;
+  //   } else {
+  //     // If less than a day, use formatDistanceToNow for more detailed time format
+  //     return formatDistanceToNow(new Date(date), {
+  //       addSuffix: true,
+  //       locale: arLocale,
+  //     });
+  //   }
+  // };
 
   return (
     <div>
@@ -213,7 +136,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 height={500}
                 className="object-cover rounded-lg w-[600px] h-[380px]"
               />
-              <div className="flex gap-5 mt-5">
+              {/* <div className="flex gap-5 mt-5">
                 {[...new Array(4)].map((_, idx) => (
                   <>
                     {product.data.images[idx] && (
@@ -228,10 +151,10 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                     )}
                   </>
                 ))}
-              </div>
+              </div> */}
             </div>
             <div className="flex w-full flex-col gap-4">
-              <div className="flex gap-3">
+              {/* <div className="flex gap-3">
                 <div
                   className={`flex items-center gap-1 w-fit text-white rounded-full ${
                     +product.data.averageRating.toFixed(1) >= 4
@@ -253,7 +176,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                     ? "تقييم"
                     : "تقييمات"}
                 </span>
-              </div>
+              </div> */}
               <h1 className="line-clamp-1 text-xl md:text-4xl font-bold w-[380px] md:w-full">
                 {product.data.title}
               </h1>
@@ -316,7 +239,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                     <Button
                       className="mr-2 w-[200px]"
                       size="sm"
-                      onClick={() => addItemToCart()}
+                      // onClick={() => addItemToCart()}
                       disabled={quantity === 0}
                     >
                       الإضافة الى العربة
@@ -325,7 +248,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 </div>
               </div>
               <Separator className="border my-5" />
-              <div className="mt-6 flex flex-col gap-3">
+              {/* <div className="mt-6 flex flex-col gap-3">
                 {(reviews?.data?.data.length > 0 || user) && (
                   <h3 className="text-3xl font-bold pb-5">التعليقات</h3>
                 )}
@@ -512,7 +435,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                       );
                     })}
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
         </section>

@@ -6,13 +6,18 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { Product } from "@/src/types";
+import axios from "axios";
 const ProductCard = dynamic(() => import("./ProductCard"));
 const ProductsLoading = dynamic(() => import("./loadings/ProductsLoading"));
 
 export default function FeaturedProducts() {
   const { isLoading, data } = useQuery({
     queryKey: ["products", "featured"],
-    queryFn: () => getProducts("limit=8&sort=-sold&quantity[gt]=0"),
+    queryFn: async () => {
+      return await axios
+        .get("http://localhost:3000/api/products")
+        .then((res) => res.data);
+    },
   });
 
   return (
@@ -51,8 +56,8 @@ export default function FeaturedProducts() {
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {isLoading && <ProductsLoading items={8} />}
         {data &&
-          data.data.map((product: Product) => {
-            return <ProductCard product={product} key={product._id} />;
+          data.map((product: Product) => {
+            return <ProductCard product={product} key={product.id} />;
           })}
       </div>
     </section>

@@ -60,10 +60,10 @@ export default function Login() {
             </h3>
           </div>
           <div className="p-6 pt-0 grid gap-4">
-            <div className="flex justify-center">
+            {/* <div className="flex justify-center">
               <SignInWithGoogleButton />
-            </div>
-            <div className="relative">
+            </div> */}
+            {/* <div className="relative">
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t border-dark"></span>
               </div>
@@ -72,7 +72,7 @@ export default function Login() {
                   او عن طريق
                 </span>
               </div>
-            </div>
+            </div> */}
             <form
               className="grid gap-4"
               onSubmit={(e) => login(e)}

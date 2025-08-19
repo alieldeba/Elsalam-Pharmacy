@@ -1,20 +1,20 @@
 import { getProductBySlug, getProducts } from "@/src/api/products";
 import React from "react";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const product = await getProductBySlug(params.slug);
-  return {
-    title: product.title,
-    description: product.description,
-    openGraph: {
-      images: product.imageCover,
-    },
-  };
-}
+// export async function generateMetadata({
+//   params,
+// }: {
+//   params: { slug: string };
+// }) {
+//   const product = await getProductBySlug(params.slug);
+//   return {
+//     title: product.title,
+//     description: product.description,
+//     openGraph: {
+//       images: product.imageCover,
+//     },
+//   };
+// }
 
 type productData = {
   _id: string;

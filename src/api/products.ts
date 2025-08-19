@@ -10,9 +10,10 @@ export async function getProducts(query?: string) {
 }
 
 export async function getProductBySlug(slug: string) {
-  return await axios
-    .get(`${process.env.API_URL}/products/${slug}`)
-    .then((res) => res.data);
+  //   return await axios
+  //     .get(`${process.env.API_URL}/products/${slug}`)
+  //     .then((res) => res.data);
+  console.log("hi");
 }
 
 export async function getProductsByCategory(category: string, query?: string) {

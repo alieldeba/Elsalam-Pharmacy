@@ -12,11 +12,7 @@ import { getCookie } from "cookies-next";
 import { useCart } from "../store/useCart";
 import { getProductBySlug } from "../api/products";
 
-function CartItemSheet({
-  productCart,
-}: {
-  productCart: Product;
-}) {
+function CartItemSheet({ productCart }: { productCart: Product }) {
   const { cart, updateCart } = useCart();
 
   const { mutate: removeItemFromCart } = useMutation(
